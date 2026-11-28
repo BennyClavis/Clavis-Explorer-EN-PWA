@@ -6136,14 +6136,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.audioObj.pause();
                     item.audioObj.currentTime = 0;
                 }
-                const sound = new Audio('Alarmton2.mp3');
+                const sound = new Audio('Alarmton1.mp3');
                 sound.loop = false;
                 item.audioObj = sound;
                 sound.play().catch(err => {
-                    console.error('Fehler beim Abspielen von Alarmton2.mp3:', err);
+                    console.error('Fehler beim Abspielen von Alarmton1.mp3:', err);
                 });
             } catch (e) {
-                console.error('Konnte Alarmton2.mp3 nicht laden:', e);
+                console.error('Konnte Alarmton1.mp3 nicht laden:', e);
             }
         }
 
@@ -6525,8 +6525,8 @@ document.addEventListener('DOMContentLoaded', () => {
         state.addEntry = addEntry;
         state.testAlarmSound = () => {
             try {
-                const testAudio = new Audio('Alarmton2.mp3');
-                testAudio.play().catch(err => console.error('Fehler beim Testen von Alarmton2.mp3:', err));
+                const testAudio = new Audio('Alarmton1.mp3');
+                testAudio.play().catch(err => console.error('Fehler beim Testen von Alarmton1.mp3:', err));
             } catch (e) {}
         };
         state.clearAll = () => {
@@ -12067,8 +12067,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let soundLoopInterval = null;
         const playOnce = () => {
             try {
-                alarmSound = new Audio('Alarmton1.mp3');
-                alarmSound.play().catch(e => console.error('Fehler beim Abspielen von Alarmton1.mp3:', e));
+                alarmSound = new Audio('Alarmton2.mp3');
+                alarmSound.play().catch(e => console.error('Fehler beim Abspielen von Alarmton2.mp3:', e));
             } catch (e) {}
         };
         playOnce();
@@ -12216,10 +12216,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. Spiele den Alarmton ab
         let alarmSound = null;
         try {
-            alarmSound = new Audio('Alarmton1.mp3');
+            alarmSound = new Audio('Alarmton2.mp3');
             alarmSound.play().catch(e => console.error("Fehler beim Abspielen des Sounds:", e));
         } catch (e) {
-            console.error("Konnte Audiodatei nicht laden. Stellen Sie sicher, dass 'Alarmton1.mp3' im Hauptverzeichnis liegt.", e);
+            console.error("Konnte Audiodatei nicht laden. Stellen Sie sicher, dass 'Alarmton2.mp3' im Hauptverzeichnis liegt.", e);
         }
 
         // Datum lesbar formatieren (TT.MM.JJJJ)
