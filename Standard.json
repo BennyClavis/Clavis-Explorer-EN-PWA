@@ -5,7 +5,7 @@
         "id": "Tab1",
         "name": "Home",
         "color": "rgb(45, 25, 134)",
-        "isActive": true,
+        "isActive": false,
         "savedMaxCols": 3,
         "columns": [
           {
@@ -437,7 +437,7 @@
         "id": "Tab-1755725510054",
         "name": "News",
         "color": "rgb(32, 95, 28)",
-        "isActive": false,
+        "isActive": true,
         "savedMaxCols": 3,
         "columns": [
           {
@@ -448,6 +448,19 @@
                 "color": "",
                 "height": "",
                 "feeds": []
+              },
+              {
+                "type": "bookmarks",
+                "name": "News",
+                "color": "",
+                "height": "",
+                "bookmarks": [
+                  {
+                    "name": "RSS Feed Finder",
+                    "url": "https://feeder.co/",
+                    "color": ""
+                  }
+                ]
               }
             ]
           },
@@ -938,7 +951,11 @@
     ]
   },
   "rssData": {
-    "feeds": [],
+    "feeds": [
+      "http://rss.cnn.com/rss/cnn_topstories.rss",
+      "http://rss.cnn.com/rss/cnn_world.rss",
+      "http://rss.cnn.com/rss/cnn_showbiz.rss"
+    ],
     "hidden": false
   },
   "backgroundData": {
