@@ -5,7 +5,7 @@
         "id": "Tab1",
         "name": "Home",
         "color": "rgb(45, 25, 134)",
-        "isActive": false,
+        "isActive": true,
         "savedMaxCols": 3,
         "columns": [
           {
@@ -15,7 +15,7 @@
                 "name": "Notes",
                 "color": "",
                 "height": "723px",
-                "content": "<span style=\"font-size: 12px;\">Hello, I wish you a great day and lots of fun with Clavis Explorer.</span>&nbsp;<span style=\"background-color: rgb(185, 246, 202); --darkreader-inline-bgcolor: var(--darkreader-background-b9f6ca, #0b572e);\" data-darkreader-inline-bgcolor=\"\">I created this project with the kind support of Google's Gemini.&nbsp;</span><div><br></div><div>You can find a guide to Clavis Explorer on YouTube: Link???</div><div><br></div><div><span style=\"font-size: 12px;\">If you want to customize Clavis Explorer without the default layout, you can simply reset it in the main menu (click <span style=\"background-color: rgb(255, 138, 128); --darkreader-inline-bgcolor: var(--darkreader-background-ff8a80, #7f0a00);\" data-darkreader-inline-bgcolor=\"\">Reset All Settings</span>).</span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><span style=\"background-color: rgb(129, 212, 250); --darkreader-inline-bgcolor: var(--darkreader-background-81d4fa, #05577d);\" data-darkreader-inline-bgcolor=\"\">Notes Widget</span>: Select text with Shift+Ctrl+Arrow keys (Left/Right/Up/Down) — selecting with the mouse works too, though it can be a little fiddly.</span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><span style=\"background-color: rgb(129, 212, 250); --darkreader-inline-bgcolor: var(--darkreader-background-81d4fa, #05577d);\" data-darkreader-inline-bgcolor=\"\">Timer/Stopwatch Widget</span>: You can rename any created timer by double-clicking on its name.</span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><span style=\"background-color: rgb(129, 212, 250); --darkreader-inline-bgcolor: var(--darkreader-background-81d4fa, #05577d);\" data-darkreader-inline-bgcolor=\"\">Calculator Widget:</span> Once you click the widget, you can also calculate directly using your <strong>keyboard / numpad</strong> (<code>0–9</code>, <code>.</code> / <code>,</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>Enter</code> = <code>=</code>, <code>Esc</code> = <code>AC</code>, <code>Backspace</code> = <code>C</code>). Via the widget menu (<code>☰</code>), you can also copy the current result to the clipboard with a single click.</span></div>",
+                "content": "<span style=\"font-size: 12px;\">Hello, I wish you a great day and lots of fun with Clavis Explorer.</span>&nbsp;<span style=\"background-color: rgb(185, 246, 202); --darkreader-inline-bgcolor: var(--darkreader-background-b9f6ca, #0b572e);\" data-darkreader-inline-bgcolor=\"\">I created this project with the kind support of Google's Gemini.</span><div><br><div><span style=\"background-color: rgb(129, 212, 250);\">Bookmark Widget</span>=New Widget=Name changeable=Widget is for Bookmarks</div><div><br></div><div><span style=\"font-size: 12px;\">If you want to customize Clavis Explorer without the default layout, you can simply reset it in the main menu (click <span style=\"background-color: rgb(255, 138, 128); --darkreader-inline-bgcolor: var(--darkreader-background-ff8a80, #7f0a00);\" data-darkreader-inline-bgcolor=\"\">Reset All Settings</span>).</span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><span style=\"background-color: rgb(129, 212, 250); --darkreader-inline-bgcolor: var(--darkreader-background-81d4fa, #05577d);\" data-darkreader-inline-bgcolor=\"\">Notes Widget</span>: Select text with Shift+Ctrl+Arrow keys (Left/Right/Up/Down) — selecting with the mouse works too, though it can be a little fiddly.</span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><span style=\"background-color: rgb(129, 212, 250); --darkreader-inline-bgcolor: var(--darkreader-background-81d4fa, #05577d);\" data-darkreader-inline-bgcolor=\"\">Timer/Stopwatch Widget</span>: You can rename any created timer by double-clicking on its name.</span></div><div><span style=\"font-size: 12px;\"><br></span></div><div><span style=\"font-size: 12px;\"><span style=\"background-color: rgb(129, 212, 250); --darkreader-inline-bgcolor: var(--darkreader-background-81d4fa, #05577d);\" data-darkreader-inline-bgcolor=\"\">Calculator Widget:</span> Once you click the widget, you can also calculate directly using your <strong>keyboard / numpad</strong> (<code>0–9</code>, <code>.</code> / <code>,</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>Enter</code> = <code>=</code>, <code>Esc</code> = <code>AC</code>, <code>Backspace</code> = <code>C</code>). Via the widget menu (<code>☰</code>), you can also copy the current result to the clipboard with a single click.</span></div></div>",
                 "notesFontSize": "14px"
               },
               {
@@ -60,9 +60,16 @@
                   "view": "month",
                   "viewYear": 2026,
                   "viewMonth": 10,
-                  "selectedDate": "2026-11-17",
+                  "selectedDate": "2026-11-28",
                   "appointments": []
                 }
+              },
+              {
+                "type": "bookmarks",
+                "name": "New Widget",
+                "color": "",
+                "height": "",
+                "bookmarks": []
               }
             ]
           }
@@ -280,7 +287,7 @@
       },
       {
         "id": "Tab-1753199760208",
-        "name": "Art & Creative",
+        "name": "Art",
         "color": "rgb(155, 56, 23)",
         "isActive": false,
         "savedMaxCols": 3,
@@ -472,7 +479,7 @@
         "id": "Tab-1792926143934",
         "name": "Music/Radio/TV",
         "color": "rgb(158, 16, 91)",
-        "isActive": true,
+        "isActive": false,
         "savedMaxCols": 3,
         "columns": [
           {
@@ -863,7 +870,7 @@
                   "view": "month",
                   "viewYear": 2026,
                   "viewMonth": 10,
-                  "selectedDate": "2026-11-20",
+                  "selectedDate": "2026-11-28",
                   "appointments": []
                 }
               }
