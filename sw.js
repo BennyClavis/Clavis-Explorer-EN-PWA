@@ -1,11 +1,13 @@
 // Service Worker for Clavis Explorer (EN) PWA
-const CACHE_NAME = 'clavis-explorer-en-v4';
+const CACHE_NAME = 'clavis-explorer-en-v5';
 
 // Core app files (cached with Network-First strategy so updates are picked up quickly)
 const CORE_ASSETS = [
     './',
     './index.html',
     './privacy.html',
+    './update-news.html',
+    './update-news.js',
     './styles.css',
     './script.js',
     './site.webmanifest'
