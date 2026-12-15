@@ -1,5 +1,5 @@
 // Service Worker for Clavis Explorer (EN) PWA
-const CACHE_NAME = 'clavis-explorer-en-v2';
+const CACHE_NAME = 'clavis-explorer-en-v3';
 
 // Core app files (cached with Network-First strategy so updates are picked up quickly)
 const CORE_ASSETS = [
@@ -135,4 +135,66 @@ self.addEventListener('fetch', (event) => {
     ) {
         event.respondWith(cacheFirst(request));
     }
+});
+
+self.addEventListener('notificationclick', (event) => {
+    const notification = event.notification;
+    const tag = (notification && notification.tag) ? notification.tag : '';
+    const data = (notification && notification.data) ? notification.data : {};
+
+    if (notification && typeof notification.close === 'function') {
+        notification.close();
+    }
+
+    event.waitUntil((async () => {
+        const clientList = await self.clients.matchAll({
+            type: 'window',
+            includeUncontrolled: true
+        });
+
+        const matchingClients = clientList.filter((client) => {
+            try {
+                return new URL(client.url).origin === self.location.origin;
+            } catch (e) {
+                return false;
+            }
+        });
+
+        if (matchingClients.length > 0) {
+            const targetClient =
+                matchingClients.find((c) => c.focused) ||
+                matchingClients.find((c) => c.visibilityState === 'visible') ||
+                matchingClients[0];
+
+            for (const client of matchingClients) {
+                try {
+                    client.postMessage({
+                        type: 'ALARM_NOTIFICATION_CLICK',
+                        tag,
+                        data
+                    });
+                } catch (e) {}
+            }
+
+            if (targetClient && typeof targetClient.focus === 'function') {
+                try {
+                    await targetClient.focus();
+                } catch (e) {}
+            }
+            return;
+        }
+
+        if (self.clients.openWindow) {
+            try {
+                const openedClient = await self.clients.openWindow('./');
+                if (openedClient) {
+                    openedClient.postMessage({
+                        type: 'ALARM_NOTIFICATION_CLICK',
+                        tag,
+                        data
+                    });
+                }
+            } catch (e) {}
+        }
+    })());
 });
