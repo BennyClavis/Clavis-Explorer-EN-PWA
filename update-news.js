@@ -12,7 +12,7 @@
  * {
  *     id: '2026-12-20-short-name',
  *     date: '2026-12-20',
- *     version: 'v1.0.5',
+ *     version: 'v1.0.6',
  *     title: 'Short Headline of the Update',
  *     changes: [
  *         'First improvement or new feature.',
@@ -22,6 +22,18 @@
  */
 
 window.CLAVIS_UPDATE_NEWS = [
+    {
+        id: '2026-12-17-youtube-rss-widget',
+        date: '2026-12-17',
+        version: 'v1.0.5',
+        title: 'New YouTube RSS Feed Widget with Built-in Player',
+        changes: [
+            'Added a dedicated standalone YouTube RSS Feed Widget (available via the tab menu under "Widget Templates"), keeping the existing RSS Feed Widget unchanged.',
+            'Automatic RSS feed path detection for YouTube channels (@Handle, /channel/, /user/, /c/, video links, or UC ID) and playlists (playlist links or PL ID) right inside the feed manager, including drag & drop reordering and A–Z sorting.',
+            'Built-in Inoreader-style YouTube player directly inside the widget (with seek bar and mouse-wheel volume control) plus a toggleable Large View (split-view with player, video description, and video list) including channel/playlist filter, sorting options, and Shorts filter.',
+            'Familiar read-tracking workflow: videos can be crossed out (automatically on playback or manually via checkmark), hidden via the trash icon, and restored as unread at any time.'
+        ]
+    },
     {
         id: '2026-12-15-simultaneous-alarms',
         date: '2026-12-15',
