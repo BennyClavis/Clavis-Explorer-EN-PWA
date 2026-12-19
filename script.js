@@ -2294,6 +2294,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <option value="title">🔤 Title (A–Z)</option>
                     </select>
                     <button type="button" class="yt-rss-tool-btn yt-rss-shorts-toggle-btn" title="Hide / show YouTube Shorts">Shorts</button>
+                    <button type="button" class="yt-rss-tool-btn yt-rss-embed-mode-btn" title="Player mode: Privacy-Enhanced Mode (youtube-nocookie.com) – click to switch to YouTube Account / Premium (youtube.com)" aria-pressed="false">🔒 Privacy</button>
                 </div>
                 <div class="yt-rss-player-panel">
                     <div class="yt-rss-player-frame-wrap">
@@ -11904,6 +11905,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const filterSelect = widget.querySelector('.yt-rss-filter-select');
         const sortSelect = widget.querySelector('.yt-rss-sort-select');
         const shortsToggleBtn = widget.querySelector('.yt-rss-shorts-toggle-btn');
+        const embedModeToggleBtn = widget.querySelector('.yt-rss-embed-mode-btn');
         const refreshBtn = widget.querySelector('.yt-rss-refresh-btn');
         const theaterBtn = widget.querySelector('.yt-rss-theater-btn');
         const manageBtn = widget.querySelector('.yt-rss-manage-btn');
@@ -11944,6 +11946,7 @@ document.addEventListener('DOMContentLoaded', () => {
             selectedFeedUrl: saved.selectedFeedUrl || 'all',
             sortOrder: initialSortOrder,
             hideShorts: Boolean(saved.hideShorts),
+            useStandardEmbed: Boolean(saved.useStandardEmbed),
             shuffleEnabled: Boolean(saved.shuffleEnabled),
             autoplayEnabled: Boolean(saved.autoplayEnabled),
             volume: initialVolume,
@@ -11971,6 +11974,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedFeedUrl: state.selectedFeedUrl,
                 sortOrder: state.sortOrder,
                 hideShorts: state.hideShorts,
+                useStandardEmbed: state.useStandardEmbed,
                 shuffleEnabled: state.shuffleEnabled,
                 autoplayEnabled: state.autoplayEnabled,
                 volume: state.volume,
@@ -11995,7 +11999,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         state.setFooterStatus = setFooterStatus;
 
-        const buildEmbedUrl = (videoId, showControls = true) => {
+        const buildEmbedUrl = (videoId, showControls = true, startSeconds = 0) => {
             if (!videoId) return 'about:blank';
             const params = new URLSearchParams({
                 autoplay: '1',
@@ -12004,15 +12008,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 controls: showControls ? '1' : '0',
                 enablejsapi: '1'
             });
+            if (Number.isFinite(startSeconds) && startSeconds > 1) {
+                params.set('start', String(Math.floor(startSeconds)));
+            }
             if (window.location.origin && window.location.origin !== 'null' && /^https?:\/\//i.test(window.location.origin)) {
                 params.set('origin', window.location.origin);
             }
-            return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+            const embedHost = state.useStandardEmbed
+                ? 'https://www.youtube.com'
+                : 'https://www.youtube-nocookie.com';
+            return `${embedHost}/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
         };
 
         let inlineIsPaused = false;
         let inlineCurrentTime = 0;
         let inlineDuration = 0;
+        let theaterCurrentTime = 0;
         let isSeekingInline = false;
 
         // Shuffle & Autoplay tracking
@@ -12091,6 +12102,67 @@ document.addEventListener('DOMContentLoaded', () => {
             setFooterStatus(state.autoplayEnabled ? 'Autoplay next: ON' : 'Autoplay next: OFF', 2200);
             markAsDirty();
             saveState();
+        };
+
+        const syncEmbedModeUI = () => {
+            const buttons = [embedModeToggleBtn];
+            if (state.theaterRefs && state.theaterRefs.embedModeToggleBtn) {
+                buttons.push(state.theaterRefs.embedModeToggleBtn);
+            }
+            buttons.forEach(btn => {
+                if (!btn) return;
+                btn.classList.toggle('active', state.useStandardEmbed);
+                btn.setAttribute('aria-pressed', state.useStandardEmbed ? 'true' : 'false');
+                btn.textContent = state.useStandardEmbed ? '▶ YT Account' : '🔒 Privacy';
+                btn.title = state.useStandardEmbed
+                    ? 'Player mode: YouTube Account / Premium (youtube.com) – recognizes your browser YouTube login / YouTube Premium subscription. Click for Privacy-Enhanced Mode (youtube-nocookie.com)'
+                    : 'Player mode: Privacy-Enhanced Mode (youtube-nocookie.com) – click to switch to standard YouTube embed (youtube.com) so your browser YouTube login / YouTube Premium subscription is recognized';
+            });
+        };
+
+        const toggleEmbedMode = () => {
+            state.useStandardEmbed = !state.useStandardEmbed;
+            syncEmbedModeUI();
+            setFooterStatus(
+                state.useStandardEmbed
+                    ? 'Player mode: YouTube Account / Premium (youtube.com)'
+                    : 'Player mode: Privacy-enhanced (youtube-nocookie.com)',
+                3200
+            );
+            markAsDirty();
+            saveState();
+
+            // Immediately reload active player with the selected YouTube domain (keeping current position)
+            clearAutoAdvanceTimer();
+            const activeItem = state.activeVideoKey
+                ? state.items.find(it => getYtVideoKey(it) === state.activeVideoKey)
+                : null;
+
+            if (state.theaterRefs && state.theaterRefs.stageEl) {
+                const existingTheaterIframe = state.theaterRefs.stageEl.querySelector('.yt-rss-player-iframe');
+                theaterIframeReady = false;
+                if (existingTheaterIframe && activeItem && activeItem.videoId) {
+                    const resumeAt = Math.floor(theaterCurrentTime || 0);
+                    hasCurrentVideoPlayed = false;
+                    clearIframeSyncTimers();
+                    state.theaterRefs.stageEl.innerHTML = `<iframe class="yt-rss-player-iframe" src="${escapeYtRssHtml(buildEmbedUrl(activeItem.videoId, true, resumeAt))}" title="${escapeYtRssHtml(activeItem.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+                    const newTheaterIframe = state.theaterRefs.stageEl.querySelector('.yt-rss-player-iframe');
+                    if (newTheaterIframe) {
+                        syncIframeHandshakeAndVolume(newTheaterIframe);
+                    }
+                }
+            } else if (playerPanel && playerPanel.classList.contains('active') && playerIframe && activeItem && activeItem.videoId) {
+                const resumeAt = Math.floor(inlineCurrentTime || 0);
+                inlineIframeReady = false;
+                hasCurrentVideoPlayed = false;
+                inlineIsPaused = false;
+                updateInlinePlayPauseBtn();
+                syncIframeHandshakeAndVolume(playerIframe);
+                playerIframe.src = buildEmbedUrl(activeItem.videoId, false, resumeAt);
+            } else {
+                inlineIframeReady = false;
+                theaterIframeReady = false;
+            }
         };
 
         const formatYtDuration = (sec) => {
@@ -12253,6 +12325,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (timeChanged) {
                             updateInlineSeekUI();
                         }
+                    }
+                } else if ((payload.event === 'infoDelivery' || payload.event === 'initialDelivery') && payload.info) {
+                    const info = payload.info;
+                    if (typeof info.currentTime === 'number' && info.currentTime >= 0) {
+                        theaterCurrentTime = info.currentTime;
+                    } else if (info.progressState && typeof info.progressState.current === 'number' && info.progressState.current >= 0) {
+                        theaterCurrentTime = info.progressState.current;
                     }
                 }
 
@@ -12583,6 +12662,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearAutoAdvanceTimer();
             currentPlayId += 1;
             hasCurrentVideoPlayed = false;
+            theaterCurrentTime = 0;
             const key = getYtVideoKey(item);
             state.activeVideoKey = key;
             recordPlaybackHistory(key, Boolean(playOpts.fromHistory));
@@ -12846,6 +12926,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearAutoAdvanceTimer();
             clearIframeSyncTimers();
             theaterIframeReady = false;
+            theaterCurrentTime = 0;
             hasCurrentVideoPlayed = false;
             if (state.theaterRefs && state.theaterRefs.onKeyDown) {
                 document.removeEventListener('keydown', state.theaterRefs.onKeyDown);
@@ -12870,6 +12951,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearAutoAdvanceTimer();
             inlineIframeReady = false;
             theaterIframeReady = false;
+            theaterCurrentTime = 0;
             const currentInlineItem = initialItem || state.items.find(it => getYtVideoKey(it) === state.activeVideoKey) || null;
             if (playerIframe) {
                 playerIframe.onload = null;
@@ -12894,6 +12976,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <option value="title">🔤 Title (A–Z)</option>
                             </select>
                             <button type="button" class="yt-rss-tool-btn yt-rss-theater-shorts-btn" title="Show / hide Shorts">Shorts</button>
+                            <button type="button" class="yt-rss-tool-btn yt-rss-embed-mode-btn yt-rss-theater-embed-mode-btn" title="Player mode: Privacy-Enhanced Mode (youtube-nocookie.com) – click to switch to YouTube Account / Premium (youtube.com)" aria-pressed="false">🔒 Privacy</button>
                             <button type="button" class="yt-rss-tool-btn yt-rss-theater-refresh-btn" title="Refresh">🔄</button>
                             <button type="button" class="yt-rss-tool-btn yt-rss-theater-unread-btn" title="Restore all hidden &amp; read videos">↺ Show All</button>
                             <button type="button" class="yt-rss-tool-btn yt-rss-theater-manage-btn" title="Manage and sort channels &amp; playlists">⚙️ Channels</button>
@@ -12974,6 +13057,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 filterSelect: overlay.querySelector('.yt-rss-theater-filter'),
                 sortSelect: overlay.querySelector('.yt-rss-theater-sort'),
                 shortsToggleBtn: overlay.querySelector('.yt-rss-theater-shorts-btn'),
+                embedModeToggleBtn: overlay.querySelector('.yt-rss-theater-embed-mode-btn'),
                 refreshBtn: overlay.querySelector('.yt-rss-theater-refresh-btn'),
                 unreadBtn: overlay.querySelector('.yt-rss-theater-unread-btn'),
                 manageBtn: overlay.querySelector('.yt-rss-theater-manage-btn'),
@@ -13002,6 +13086,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bindVolumeControlGroup(refs.volumeControls);
             updateVolumeUI(false);
             syncPlaybackModeUI();
+            syncEmbedModeUI();
 
             refs.closeBtn.addEventListener('click', closeTheater);
             overlay.addEventListener('click', (e) => { if (e.target === overlay) closeTheater(); });
@@ -13025,6 +13110,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 saveState();
                 renderAllViews();
             });
+            if (refs.embedModeToggleBtn) refs.embedModeToggleBtn.addEventListener('click', toggleEmbedMode);
             refs.refreshBtn.addEventListener('click', () => state.fetchFeeds(true));
             refs.unreadBtn.addEventListener('click', () => markAllYouTubeRssAsUnread(widget));
             refs.manageBtn.addEventListener('click', () => openYouTubeRssFeedManager(widget));
@@ -13121,6 +13207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Wire toolbar & player events in widget
         syncPlaybackModeUI();
+        syncEmbedModeUI();
         if (shuffleBtn) {
             shuffleBtn.addEventListener('click', toggleShuffleMode);
         }
@@ -13150,6 +13237,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 saveState();
                 renderAllViews();
             });
+        }
+        if (embedModeToggleBtn) {
+            embedModeToggleBtn.addEventListener('click', toggleEmbedMode);
         }
         if (refreshBtn) {
             refreshBtn.addEventListener('click', () => state.fetchFeeds(true));
