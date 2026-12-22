@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let rssTickerHidden = false;
     let rssRetryTimeoutId = null;
     let currentBgImage = null;
-    let currentBgColor = '#333333';
+    let currentBgColor = '#070708';
 
     // PWA state variables (must be initialized before setupPwa() is called)
     let deferredPwaInstallPrompt = earlyDeferredPwaInstallPrompt;
@@ -16953,7 +16953,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // NEU: Hintergrund-Daten separat speichern (nur noch einmal in clavisBackgroundData statt doppelt!)
         const backgroundData = {
             image: currentBgImage,
-            color: currentBgColor || '#333333'
+            color: currentBgColor || '#070708'
         };
         try {
             localStorage.setItem('clavisBackgroundData', JSON.stringify(backgroundData));
@@ -16985,12 +16985,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const legacyBgColor = localStorage.getItem('clavisBgColor');
 
         if (savedBackgroundData) {
-            currentBgColor = savedBackgroundData.color || legacyBgColor || '#333333';
+            currentBgColor = savedBackgroundData.color || legacyBgColor || '#070708';
             currentBgImage = (savedBackgroundData.image && savedBackgroundData.image !== 'none')
                 ? savedBackgroundData.image
                 : (legacyBgImage && legacyBgImage !== 'none' ? legacyBgImage : null);
         } else {
-            currentBgColor = legacyBgColor || '#333333';
+            currentBgColor = legacyBgColor || '#070708';
             currentBgImage = (legacyBgImage && legacyBgImage !== 'none') ? legacyBgImage : null;
         }
 
@@ -17007,6 +17007,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (currentBgImage) {
             applyBackgroundImage(currentBgImage);
+        } else {
+            applyBackgroundImage('none');
         }
 
         // 2. RSS-Laufband-Feeds & Sichtbarkeit laden und Laufband starten (falls eingeblendet)
@@ -17234,7 +17236,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     currentBgImage = imageUrl;
                     localStorage.setItem('clavisBackgroundData', JSON.stringify({
                         image: currentBgImage,
-                        color: currentBgColor || '#333333'
+                        color: currentBgColor || '#070708'
                     }));
                     markAsDirty();
                     applyBackgroundImage(imageUrl);
