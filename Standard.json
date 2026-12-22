@@ -59,8 +59,8 @@
                 "calendarData": {
                   "view": "month",
                   "viewYear": 2026,
-                  "viewMonth": 10,
-                  "selectedDate": "2026-11-28",
+                  "viewMonth": 11,
+                  "selectedDate": "2026-12-22",
                   "appointments": []
                 }
               },
@@ -437,7 +437,7 @@
         "id": "Tab-1755725510054",
         "name": "News",
         "color": "rgb(32, 95, 28)",
-        "isActive": true,
+        "isActive": false,
         "savedMaxCols": 3,
         "columns": [
           {
@@ -736,7 +736,7 @@
         "id": "Tab-1795169752973",
         "name": "Widget Catalog",
         "color": "",
-        "isActive": false,
+        "isActive": true,
         "savedMaxCols": 3,
         "columns": [
           {
@@ -790,6 +790,23 @@
                   "sourceText": "",
                   "translatedText": "",
                   "detectedSourceLang": ""
+                }
+              },
+              {
+                "type": "youtube-rss",
+                "name": "YouTube RSS Feeds",
+                "color": "",
+                "height": "",
+                "ytRssData": {
+                  "feeds": [],
+                  "selectedFeedUrl": "all",
+                  "sortOrder": "newest",
+                  "hideShorts": false,
+                  "useStandardEmbed": false,
+                  "shuffleEnabled": false,
+                  "autoplayEnabled": false,
+                  "volume": 80,
+                  "muted": false
                 }
               }
             ]
@@ -882,9 +899,18 @@
                 "calendarData": {
                   "view": "month",
                   "viewYear": 2026,
-                  "viewMonth": 10,
-                  "selectedDate": "2026-11-28",
+                  "viewMonth": 11,
+                  "selectedDate": "2026-12-22",
                   "appointments": []
+                }
+              },
+              {
+                "type": "youtube-channel-id",
+                "name": "YouTube Channel-ID Finder",
+                "color": "",
+                "height": "",
+                "ytCidData": {
+                  "history": []
                 }
               }
             ]
@@ -974,5 +1000,7 @@
     ]
   },
   "aiApiKey": null,
-  "weatherApiKey": null
+  "weatherApiKey": null,
+  "ytRssReadIds": [],
+  "ytRssHiddenIds": []
 }
