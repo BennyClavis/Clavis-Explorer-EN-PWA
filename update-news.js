@@ -23,6 +23,20 @@
 
 window.CLAVIS_UPDATE_NEWS = [
     {
+        id: '2026-12-25-yt-vmusic-flow-widget',
+        date: '2026-12-25',
+        version: 'v1.0.8',
+        title: 'New YT-VMusic Flow Widget & Uninterrupted Playback',
+        changes: [
+            'Added the new standalone "YT-VMusic Flow" music player widget (available via Tab menu → "Widget Templates") for endless music flows powered by the official YouTube Data API v3 and 16:9 YouTube IFrame Player.',
+            'Added a dedicated input field for your own free YouTube Data API v3 key directly in "Menu Options" (including local storage, JSON backup export/import, and a smart 24-hour search cache to protect your daily quota).',
+            'Compact 3-way player mode toggle right in the widget header ("🔒 Privacy" via youtube-nocookie.com → "▶ YT Account" via youtube.com for YouTube Premium → "📱 YT-App" to open your entire loaded Flow queue of up to 50 tracks directly in the YouTube app for ad-free background playback on the go), plus full transport and mouse-wheel volume controls.',
+            'Uninterrupted playback during layout changes: active YouTube widgets (YT-VMusic Flow & YouTube RSS Feed) now keep playing seamlessly without restarting when maximizing/resizing the browser window or moving widgets via drag & drop.',
+            'Collapsible Flow menus (compactly collapsed by default) for all 15 Moods & Occasions and all 26 Genres with multi-selection, diverse multi-genre/mood round-robin mixing, complexity selectors (1–5) next to all three shuffle buttons (🔀), and a clickable status indicator (Green/Amber/Red) to load or reshuffle on demand.',
+            'Built-in Flow extras: Discovery Mix slider (❤️ Favorites ↔ ✨ 100% New), Track Length filter (≤10m / ≤6m / All) to block hour-long mixes and Shorts with artist interleaving, optional AI Music filter (AI / AI✕), local ❤️ Favorites list, 🚫 local Blocklist for individual tracks or entire channels, and automatic skipping of non-embeddable videos.'
+        ]
+    },
+    {
         id: '2026-12-19-youtube-player-mode-toggle',
         date: '2026-12-19',
         version: 'v1.0.7',
