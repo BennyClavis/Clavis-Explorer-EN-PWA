@@ -660,7 +660,7 @@ body.is-dragging-widget .widget-column:empty {
 
 .widget.menu-active {
     z-index: 50;
-    overflow: visible;
+    overflow: visible !important;
 }
 
 .widget.dragging {
@@ -2981,6 +2981,52 @@ button[hidden],
     margin-bottom: 0;
 }
 
+.bs-folder-item-unlinked {
+    border-left-color: #f0ad4e;
+    background: rgba(240, 173, 78, 0.14);
+}
+
+.bs-folder-item-pending {
+    border-left-color: #fd7e14;
+    background: rgba(253, 126, 20, 0.14);
+}
+
+.bs-folder-item-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.bs-folder-link-btn,
+.bs-folder-unlock-btn {
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.12rem 0.42rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s;
+}
+
+.bs-folder-link-btn {
+    background: #0d6efd;
+}
+
+.bs-folder-link-btn:hover {
+    background: #0b5ed7;
+}
+
+.bs-folder-unlock-btn {
+    background: #fd7e14;
+}
+
+.bs-folder-unlock-btn:hover {
+    background: #e36d0d;
+}
+
 .bs-folder-name {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3063,6 +3109,14 @@ button[hidden],
 }
 .bs-btn-restore:hover:not(:disabled) {
     background: #e36d0d;
+}
+
+.bs-btn-match-parent {
+    background: #6f42c1;
+    width: 100%;
+}
+.bs-btn-match-parent:hover:not(:disabled) {
+    background: #5a32a3;
 }
 
 .bs-btn-clear {

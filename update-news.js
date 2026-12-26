@@ -23,6 +23,18 @@
 
 window.CLAVIS_UPDATE_NEWS = [
     {
+        id: '2026-12-26-browser-slideshow-folder-export-import',
+        date: '2026-12-26',
+        version: 'v1.0.9',
+        title: 'Browser Slideshow Widget: Export & Import Folder List (.json)',
+        changes: [
+            'Added new menu items "Export folder list (.json)" (default filename "My Folders.json") and "Import folder list (.json)" directly in the Browser Slideshow widget menu — including saving display duration, transition effect, and dynamic placement.',
+            'Smart local handle cache in IndexedDB (SlideshowDB v3): previously known folders can be restored directly in the same browser when switching between different folder sets (e.g. Vacation.json / Family.json).',
+            'Convenient recovery after a browser reset or on a new device: unlinked folders from an imported JSON appear clearly with their own "📂 Link" button as well as the new "🔍 Auto-match via parent folder" button to reconnect all matching subfolders under a common parent folder with a single click.',
+            'Note for Firefox users: because Firefox does not yet support the File System Access API (persistent folder handles stored in IndexedDB), imported folders in Firefox can only be linked for the current session and may need to be linked individually again after restarting the browser. In Chromium-based browsers (e.g. Chrome, Brave, Edge, Vivaldi), persistent restoration including automatic parent-folder matching works completely.'
+        ]
+    },
+    {
         id: '2026-12-25-yt-vmusic-flow-widget',
         date: '2026-12-25',
         version: 'v1.0.8',
